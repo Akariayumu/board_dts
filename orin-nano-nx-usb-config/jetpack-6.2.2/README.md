@@ -1,6 +1,6 @@
 # Orin Nano/NX USB 配置 — JetPack 6.2.2
 
-适用于 JetPack 6.2.2，待硬件验证。
+适用于 JetPack 6.2.2（L4T R36.5），待硬件验证。
 
 ## 文件选择
 
@@ -21,7 +21,7 @@ sudo install -D -o root -g root -m 644 orin_nano_8g.dtb /boot/dtb/orin_nano_8g.d
 sudo nano /boot/extlinux/extlinux.conf
 ```
 
-在目标启动项 `LABEL primary` 下新增或更新以下一行，每个启动项只保留一行 `FDT`：
+在目标启动项 `LABEL primary` 下新增或更新以下一行，每个启动项只保留一行 `FDT`（建议同时保留原有配置为 `LABEL backup` 回退项，保持 `APPEND` 参数不变）：
 
 ```text
 FDT /boot/dtb/orin_nano_8g.dtb
